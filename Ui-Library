@@ -1473,8 +1473,8 @@ function Library:CreateWindow(cfg)
         Size = UDim2.fromOffset(44, 44),
         BackgroundColor3 = Theme.Panel,
         Image = cfg.FloatIcon or getAsset(
-            "https://cdn.upanhlaylink.com/i/hwyBm7cR.png",
-            "vwerbnui_float2.png"
+            "https://cdn.phototourl.com/anon/2026-12-20-1cbe9199-2e11-455c-9c18-368c701009d6.jpg",
+            "vwerbnui_float.png"
         ),
         ImageColor3 = Color3.new(1, 1, 1),
         ScaleType = Enum.ScaleType.Fit,
