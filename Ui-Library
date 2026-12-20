@@ -118,6 +118,21 @@ local function Fire(obj)
     for _, f in ipairs(obj.Changed) do Safe(f, obj.Value) end
 end
 
+-- Tải ảnh từ URL ngoài về file local rồi trả về asset dùng được cho Image
+-- Fallback: nếu executor không hỗ trợ getcustomasset/writefile thì trả lại URL gốc
+local function getAsset(url, filename)
+    if getcustomasset and writefile and isfile then
+        local ok, res = pcall(function()
+            if not isfile(filename) then
+                writefile(filename, game:HttpGet(url))
+            end
+            return getcustomasset(filename)
+        end)
+        if ok and res then return res end
+    end
+    return url
+end
+
 -- Gắn callback, OnChanged và đăng ký vào Library.Toggles / Library.Options
 local function Register(obj, id, cfg, registry)
     obj.Callback = cfg.Callback
@@ -1451,16 +1466,18 @@ function Library:CreateWindow(cfg)
         ClipsDescendants = true,
     }, Main)
 
-    -- Nút tròn ẩn/hiện (dành cho điện thoại)
-    local Float = Corner(New("TextButton", {
+    -- Nút tròn ẩn/hiện (dành cho điện thoại) — ảnh tùy chọn qua cfg.FloatIcon
+    local Float = Corner(New("ImageButton", {
         Name = "FloatToggle",
         Position = UDim2.new(0, 12, 0.5, -22),
         Size = UDim2.fromOffset(44, 44),
         BackgroundColor3 = Theme.Panel,
-        Text = "Ui",
-        TextColor3 = Theme.Accent2,
-        Font = Enum.Font.GothamBold,
-        TextSize = 16,
+        Image = cfg.FloatIcon or getAsset(
+            "https://cdn.upanhlaylink.com/i/hwyBm7cR.png",
+            "vwerbnui_float2.png"
+        ),
+        ImageColor3 = Color3.new(1, 1, 1),
+        ScaleType = Enum.ScaleType.Fit,
         AutoButtonColor = false,
     }, Gui), 22)
     Stroke(Float, Theme.Accent, 1.5)
